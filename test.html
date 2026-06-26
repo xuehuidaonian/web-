@@ -1,0 +1,90 @@
+<!-- 这是网页声明：告诉浏览器这是HTML5网页 -->
+<!DOCTYPE html>
+<!-- 整个网页的根标签 -->
+<html lang="zh-CN">
+<!-- 网页头部：存放设置、标题、样式 -->
+<head>
+    <!-- 编码格式：支持中文 -->
+    <meta charset="UTF-8">
+    <!-- 适配手机屏幕 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题（浏览器标签显示的文字） -->
+    <title>赛博人物志</title>
+    <!-- CSS样式代码：负责美化页面 -->
+    <style>
+        /* * 星号：所有标签都生效 清除默认边距 */
+        * {
+            margin: 0;    /* 外边距=0 */
+            padding: 0;   /* 内边距=0 */
+            box-sizing: border-box; /* 盒子模型：固定大小 */
+        }
+
+        /* 导航栏整体样式 蓝色渐变版！ */
+        .cyber-nav {
+            display: flex;          /* 弹性布局：让内容横着排 */
+            align-items: center;    /* 垂直居中 */
+            /* 蓝色科技感渐变（已改好） */
+            background: linear-gradient(90deg, #001a33, #0066cc, #001a33);
+            padding: 10px 20px;     /* 内边距：上下10 左右20 */
+            color: white;           /* 文字颜色：白色 */
+            font-family: 微软雅黑;  /* 字体：微软雅黑 */
+        }
+
+        /* 标题LOGO样式 */
+        .nav-logo {
+            font-size: 36px;        /* 文字大小 */
+            font-weight: bold;      /* 文字加粗 */
+            margin-right: 40px;     /* 右边距：拉开距离 */
+            text-shadow: 0 0 10px white; /* 文字发光 */
+        }
+
+        /* 导航链接容器 */
+        .nav-links {
+            display: flex;          /* 横着排 */
+            gap: 25px;              /* 每个链接之间的间距 */
+        }
+
+        /* 单个导航文字样式 */
+        .nav-item {
+            color: white;           /* 白色文字 */
+            text-decoration: none;  /* 去掉下划线 */
+            font-size: 18px;        /* 文字大小 */
+            position: relative;     /* 定位：给小角标用 */
+        }
+
+        /* 鼠标放上去的高亮效果（浅蓝色） */
+        .nav-item:hover {
+            color: #66ccff;         /* 文字变亮蓝色 */
+        }
+
+        /* 热/新小角标样式 */
+        .badge {
+            position: absolute;     /* 绝对定位 */
+            top: -6px;              /* 往上挪 */
+            right: -12px;           /* 往右挪 */
+            background: #00aaff;    /* 蓝色小标签 */
+            color: white;           /* 白色文字 */
+            font-size: 12px;        /* 小字 */
+            padding: 2px 5px;       /* 内边距 */
+            border-radius: 3px;      /* 圆角 */
+        }
+    </style>
+</head>
+
+<!-- 网页身体：所有能看见的内容都在这里 -->
+<body>
+    <!-- 导航栏主体 -->
+    <nav class="cyber-nav">
+        <!-- 左侧大标题 -->
+        <div class="nav-logo">赛博人物志</div>
+        <!-- 右侧导航菜单 -->
+        <div class="nav-links">
+            <a href="#" class="nav-item">首页</a>
+            <a href="#" class="nav-item">人物名录<span class="badge">热</span></a>
+            <a href="#" class="nav-item">分类图鉴</a>
+            <a href="#" class="nav-item">热门人物<span class="badge">新</span></a>
+            <a href="#" class="nav-item">关于我们</a>
+        </div>
+    </nav>
+</body>
+</html>

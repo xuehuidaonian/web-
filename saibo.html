@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赛博永生（二创） - 人物志平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", Arial, sans-serif; background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%); min-height: 100vh; }
+
+        /* 导航栏 */
+        .cyber-nav { display: flex; align-items: center; background: rgba(10,10,26,0.95); backdrop-filter: blur(10px); padding: 10px 20px; color: #fff; width: 100%; box-shadow: 0 2px 10px rgba(0,212,255,0.1); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(0,212,255,0.15); }
+        .nav-logo { font-size: 2em; font-weight: bold; font-family: "KaiTi","STKaiti",serif; color: #00d4ff; text-shadow: 0 0 10px rgba(0,212,255,0.5); margin-right: 40px; }
+        .nav-links { display: flex; align-items: center; gap: 30px; flex: 1; }
+        .nav-item { position: relative; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 2rem; padding: 5px 0; transition: all 0.3s ease; }
+        .nav-item:hover { color: #00d4ff; text-shadow: 0 0 10px #00d4ff; }
+        .nav-item.active { color: #00d4ff; font-weight: bold; text-shadow: 0 0 10px #00d4ff; }
+        .badge { position: absolute; top: -6px; right: -12px; background: #ff0055; color: #fff; font-size: 15px; padding: 2px 5px; border-radius: 3px; font-weight: bold; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+        /* 容器 */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { font-size: 28px; font-weight: bold; color: #fff; padding-left: 15px; border-left: 5px solid #00d4ff; margin: 50px 0 10px; text-shadow: 0 0 10px rgba(0,212,255,0.3); }
+        .section-desc { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 30px; }
+
+        /* 赛博永生（二创）卡片 */
+        .saibo-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .saibo-card { background: linear-gradient(135deg, rgba(26,26,46,0.9), rgba(22,33,62,0.9)); border-radius: 16px; box-shadow: 0 4px 25px rgba(0,0,0,0.4); overflow: hidden; transition: all 0.4s ease; position: relative; border: 1px solid rgba(0,212,255,0.08); display: flex; flex-direction: column; }
+        .saibo-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #00d4ff, #667eea, #764ba2); }
+        .saibo-card::after { content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,212,255,0.2), transparent); }
+        .saibo-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,212,255,0.2); border-color: rgba(0,212,255,0.25); }
+        .saibo-card-header { padding: 28px 25px 16px; }
+        /* 头像已替代图标 */
+        .saibo-card-title { font-size: 22px; font-weight: bold; color: #fff; margin-bottom: 6px; }
+        .saibo-card-subtitle { font-size: 12px; color: #00d4ff; text-transform: uppercase; letter-spacing: 2px; }
+        .saibo-card-body { padding: 0 25px 25px; flex: 1; display: flex; flex-direction: column; }
+        .saibo-card-body p { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.8; margin-bottom: 16px; flex: 1; }
+        .saibo-stat { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+        .saibo-stat a { color: #00d4ff; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 6px; }
+        .saibo-stat a:hover { color: #fff !important; text-shadow: 0 0 12px #00d4ff; transform: translateX(4px); }
+        .saibo-star-rating { color: #ffd700 !important; letter-spacing: 2px; }
+
+        /* 页脚 */
+        .footer { background: rgba(10,10,26,0.95); color: #fff; text-align: center; padding: 30px 0; margin-top: 50px; border-top: 1px solid rgba(0,212,255,0.1); }
+        .footer p { font-size: 14px; margin: 8px 0; opacity: 0.5; }
+
+        html { scroll-behavior: smooth; }
+        @media (max-width: 768px) { .container { width: 100%; padding: 0 15px; } .nav-logo { font-size: 2rem; margin-right: 20px; } .nav-links { gap: 15px; } .nav-item { font-size: 1rem; } .saibo-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+        <nav class="cyber-nav">
+        <div class="nav-logo">赛博人物志</div>
+        <div class="nav-links">
+            <a href="renwuzhi_final.html" class="nav-item ">首页</a>
+            <a href="news.html" class="nav-item ">最近资讯</a>
+            <a href="archive.html" class="nav-item ">赛博档案库<span class="badge">热</span></a>
+            <a href="xushi.html" class="nav-item ">虚实事纪</a>
+            <a href="saibo.html" class="nav-item active">赛博永生（二创）<span class="badge">新</span></a>
+            <a href="about.html" class="nav-item ">年度最佳人物（关于我们）</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="saibo-yongsheng" class="section">
+            <h2 class="section-title">赛博永生（二创）</h2>
+            <p class="section-desc">在数字世界中永存的鬼畜经典与不朽素材</p>
+            <div class="saibo-container">
+                <!-- 葛平（葛叔/葛炮） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/葛平.png" alt="葛平" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">葛平</h3>
+                        <p class="saibo-card-subtitle">鬼畜鼻祖</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>国内初代鬼畜核心素材人物，《蓝猫淘气三千问》官方配音演员。声线干净清亮、语速灵活多变、吐字节奏完美适配混音、填词、翻唱，是中文鬼畜圈奠基级素材，兼容性全网第一。性格温和，线下采访谈...</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1wx411w73S?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 元首（希特勒） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/元首.png" alt="元首" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">元首</h3>
+                        <p class="saibo-card-subtitle">空耳之王</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>出自经典电影《帝国的毁灭》终局片段，角色情绪极致崩溃、台词密集炸裂、德语发音魔性适配中文空耳。画面张力极强，愤怒神态、肢体动作完美适配各类卡点鬼畜。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1sx411F7JL?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 金坷垃三人组 -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/金坷垃三人组.png" alt="金坷垃三人组" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">金坷垃三人组</h3>
+                        <p class="saibo-card-subtitle">广告天团</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>早年地方卫视洗脑化肥广告，由美国、日本、非洲三位外籍演员出演，三人对话分工明确、语气夸张互怼、节奏工整对仗，是鬼畜合唱、对唱、Battle的教科书素材。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1Qf4y137x5?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 诸葛亮/唐国强 -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/诸葛亮.png" alt="诸葛亮/唐国强" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                        <h3 class="saibo-card-title">诸葛亮/唐国强</h3>
+                        <p class="saibo-card-subtitle">鬼畜军师</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>94版《三国演义》诸葛亮扮演者，台词铿锵有力、语速抑扬顿挫、气场碾压，台词密度极高，适配填词、说唱、燃向混剪。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1Ls41127sG?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 刘醒&梁非凡 -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/梁非凡.png" alt="刘醒&梁非凡" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">刘醒&梁非凡</h3>
+                        <p class="saibo-card-subtitle">吔屎名场面</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>出自港剧《巾帼枭雄之义海豪情》，两位演员对手戏情绪拉满、台词暴躁直白、语气极具感染力，是吵架对线类鬼畜第一素材。</p>
+                        <div class="saibo-stat"><a href="https://b23.tv/ni2F42j" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 金馆长（崔成国） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/金馆长.png" alt="金馆长" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">金馆长</h3>
+                        <p class="saibo-card-subtitle">表情帝鼻祖</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>韩国经典喜剧电影演员，标志性癫狂魔性大笑、夸张面部表情，神态独一无二，适配搞笑、破防、嘲讽各类鬼畜场景。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV14x411c7ct?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 波澜哥（唐林康） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/波澜哥.png" alt="波澜哥" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">波澜哥</h3>
+                        <p class="saibo-card-subtitle">选秀翻车天花板</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>内地选秀节目海选选手，唱功严重翻车，高音撕裂破音、节奏完全跑偏，但情绪极度投入、神态深情认真，反差喜剧效果拉满。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1GW411g7mc?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- Van样（范·达克霍姆） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/Van样.png" alt="Van样" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">Van样</h3>
+                        <p class="saibo-card-subtitle">暗黑哲学男神</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>外网知名素材人物，气场冷峻独特、台词低沉磁性、画面高级感强，适配氛围感、暗黑系鬼畜剪辑。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1Bz421S78s?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 王境泽 -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/王境泽.png" alt="王境泽" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">王境泽</h3>
+                        <p class="saibo-card-subtitle">真香定律创始人</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>《变形计》城市少年，性格傲娇倔强，言行极致反差，表情变化真实搞笑，场景代入感极强。</p>
+                        <div class="saibo-stat"><a href="https://b23.tv/P0vepks" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 渣渣辉（张家辉） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/渣渣辉.png" alt="渣渣辉" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">渣渣辉</h3>
+                        <p class="saibo-card-subtitle">港普洗脑天花板</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>香港实力派演员，代言传奇游戏广告，港普发音魔性独特、语气憨厚洗脑，台词简单易记、适配度极高。</p>
+                        <div class="saibo-stat"><a href="https://v.douyin.com/PBmVH34CQKM/ 05/30 :6pm ChO:/ d@n.DU" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 雷军 -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/雷军.png" alt="雷军" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">雷军</h3>
+                        <p class="saibo-card-subtitle">鬼畜CEO</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>小米创始人，发布会风格激情外放，英文口音魔性洗脑，语调自带节拍，极其适合调音改编歌曲。</p>
+                        <div class="saibo-stat"><a href="https://v.douyin.com/A7_IR5TuXcY/ nDU:/ 09/10 U@Y.Zz :8pm" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 蔡徐坤（宗主） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/蔡徐坤.png" alt="蔡徐坤" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">蔡徐坤</h3>
+                        <p class="saibo-card-subtitle">鸡你太美</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>偶像选秀出道艺人，舞台篮球舞蹈片段动作流畅、节奏魔性，空耳辨识度全网第一。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1hszxYFEWP?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 马保国 -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/马保国.png" alt="马保国" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">马保国</h3>
+                        <p class="saibo-card-subtitle">武德宗师</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>老年传统武术宣讲者，语速缓慢有节奏、口音魔性、口头禅密集，言行反差搞笑，自带时代感。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1Y24y1g759/?share_source=copy_web" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 冬泳怪鸽（黄春生） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/冬泳怪鸽.png" alt="冬泳怪鸽" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">冬泳怪鸽</h3>
+                        <p class="saibo-card-subtitle">奥利给正能量</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>辽宁朝阳草根大叔，生活朴素、心态坚毅，常年坚持冬泳，语录积极向上、语调高亢洗脑。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1WJ411Y7dH/?share_source=copy_web" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 丁真（珍珠） -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/丁真.png" alt="丁真" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">丁真</h3>
+                        <p class="saibo-card-subtitle">赛马王子</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>四川理塘藏族少年，气质干净质朴、普通话青涩可爱，神态纯真自然，画面治愈感极强。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1ie4y1f7R7/?share_source=copy_web" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- 刘华强 -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/刘华强.png" alt="刘华强" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">刘华强</h3>
+                        <p class="saibo-card-subtitle">瓜摊战神</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>电视剧《征服》经典黑道角色，气场凶狠、台词简短霸气、眼神压迫感极强，画面极度适配AI换脸与卡点剪辑。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1SU4y1K7tS/?share_source=copy_web" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- king -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/king.png" alt="king" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                    <h3 class="saibo-card-title">king</h3>
+                        <p class="saibo-card-subtitle">独眼沧桑男神</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>云南草根网红，标志性单眼特写、沧桑氛围感，深夜语录丧系高级，适配情绪卡点剪辑。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1ZfdFBMEa5?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+
+                <!-- Coke(蒋帅) -->
+                <div class="saibo-card">
+                    <div class="saibo-card-header">
+                        <img src="pic/Coke.png" alt="Coke(蒋帅)" style="width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;box-shadow:0 0 15px rgba(0,212,255,0.3);border:2px solid rgba(0,212,255,0.2);">
+                        <h3 class="saibo-card-title">Coke(蒋帅)</h3>
+                        <p class="saibo-card-subtitle">白面具男神</p>
+                    </div>
+                    <div class="saibo-card-body">
+                        <p>火影手游头部主播，纯白面具造型独特、声线低沉魔性、语录洗脑。</p>
+                        <div class="saibo-stat"><a href="https://www.bilibili.com/video/BV1hp7TzaExE/?share_source=copy_web" target="_blank">🔗 赛博永生（二创）视频 →</a></div>
+                        <div class="saibo-stat"><span class="saibo-star-rating">⭐ 赛博永生（二创）指数：★★★★★</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 赛博人物志 | 赛博永生（二创）</p>
+        <p>经典永存 · 鬼畜不灭</p>
+    </div>
+</body>
+</html>

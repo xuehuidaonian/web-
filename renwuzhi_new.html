@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 设置字符编码为UTF-8，支持中文显示 -->
+    <meta charset="UTF-8">
+    <!-- 设置视口，使页面在移动设备上正常显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题 -->
+    <title>人物志平台</title>
+    <style>
+        /* ========== 全局样式重置 ========== */
+        /* 清除所有默认边距，包括body的 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* 使用border-box盒模型 */
+        }
+        
+        /* body样式设置 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif; /* 设置默认字体 */
+        }
+        /* ========== 导航栏样式 ========== */
+        .cyber-nav {
+            display: flex; /* 让 Logo 和导航链接水平排列 */
+            align-items: center; /* 垂直居中 */
+            background: linear-gradient(90deg, #1a1a2e, #2c2c54, #3a3a6a); /* 渐变背景色 */
+            padding: 10px 20px; /* 内边距，让内容不贴边 */
+            color: #fff;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3); /* 添加阴影效果 */
+        }
+
+        /* Logo样式 */
+        .nav-logo {
+            font-size: 5rem; /* 字号放大 */
+            font-weight: bold;
+            font-family: "KaiTi", "STKaiti", serif; /* 仿书法字体 */
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5); /* 轻微发光效果 */
+            margin-right: 40px; /* 和导航链接拉开距离 */
+        }
+        
+        /* 导航链接容器 */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px; /* 导航项之间的间距 */
+            flex: 1; /* 占满剩余空间 */
+        }
+
+        /* 单个导航项样式 */
+        .nav-item {
+            position: relative; /* 给角标做定位用 */
+            color: #fff;
+            text-decoration: none; /* 去掉下划线 */
+            font-size: 2rem;
+            padding: 5px 0;
+            transition: all 0.3s ease; /* 过渡动画，hover 更丝滑 */
+        }
+        
+        /* 导航项悬停效果 */
+        .nav-item:hover {
+            color: #ffcc00; /* hover 变黄色 */
+            text-shadow: 0 0 8px #ffcc00; /* hover 发光 */
+        }
+      
+        /* 热/新小角标样式 */
+        .badge {
+            position: absolute;     /* 绝对定位 */
+            top: -6px;              /* 往上挪 */
+            right: -12px;           /* 往右挪 */
+            background: #ff0000;    /* 红色小标签 */
+            color: white;           /* 白色文字 */
+            font-size: 15px;        /* 小字 */
+            padding: 2px 5px;       /* 内边距 */
+            border-radius: 3px;      /* 圆角 */
+            font-weight: bold;      /* 加粗 */
+        }
+
+        /* ========== Banner横幅区域样式 ========== */
+        .banner-box {
+            position: relative; /* 相对定位，为绝对定位的文字提供参考 */
+            width: 100%;
+            overflow: hidden; /* 隐藏溢出内容 */
+        }
+        
+        /* Banner图片样式 */
+        .banner-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Banner文字样式 */
+        .banner-text {
+            position: absolute; /* 绝对定位 */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* 居中定位 */
+            color: #ffffff;
+            font-size: 150px;
+            font-weight: bold;
+            white-space: nowrap; /* 不换行 */
+            
+            /* 金黄色发光效果 */
+            text-shadow: 
+                0 0 5px #ffd000,
+                0 0 15px #ffd000,
+                0 0 25px #ff9900,
+                0 0 35px #ff9900;
+        }
+
+        /* ========== 仿官网栏目板块区域样式 ========== */
+        /* 整体内容容器，控制页面主体宽度并居中 */
+        .container {
+            width: 1200px;      /* 固定宽度，和参考网站一致 */
+            margin: 0 auto;     /* 容器水平居中 */
+            padding: 0 20px;    /* 左右内边距 */
+        }
+
+        /* 栏目标题样式（左侧带竖线标识） */
+        .section-title {
+            font-size: 28px;            /* 标题字体大小 */
+            font-weight: bold;          /* 标题加粗 */
+            color: #333;                /* 标题深灰色 */
+            padding-left: 15px;         /* 文字左侧内边距 */
+            border-left: 5px solid #2c2c54; /* 左侧蓝色竖线 */
+            margin: 50px 0 20px;        /* 上下外边距 */
+        }
+
+        /* 网格布局：四行单列（竖排4个） */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 只显示1列 = 竖排四行 */
+            gap: 15px;                 /* 每行之间的间距 */
+            margin-bottom: 60px;
+        }
+
+        /* 单个栏目板块方块样式 */
+        .grid-item {
+            background: #eeeeee;        /* 板块默认浅灰背景 */
+            border: 1px solid #ddd;     /* 浅灰色边框 */
+            height: 90px;               /* 板块固定高度 */
+            display: flex;              /* 弹性布局 */
+            align-items: center;        /* 内部文字垂直居中 */
+            justify-content: center;    /* 内部文字水平居中 */
+            font-size: 24px;            /* 板块文字大小 */
+            color: #222;                /* 板块文字深灰色 */
+            text-decoration: none;      /* 去掉链接下划线 */
+            transition: all 0.3s;       /* 悬浮动画过渡 */
+            border-radius: 5px;         /* 圆角边框 */
+        }
+        
+        /* 鼠标悬浮板块样式 */
+        .grid-item:hover {
+            background: #2c2c54;    /* 背景变为深蓝色 */
+            color: #fff;            /* 文字变为白色 */
+            transform: translateY(-3px); /* 向上移动3px */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* 添加阴影 */
+        }
+
+        /* ========== 页脚样式 ========== */
+        .footer {
+            background: #1a1a2e; /* 深色背景 */
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <!-- ========== 导航栏区域 ========== -->
+        <nav class="cyber-nav">
+            <!-- 左侧大标题 -->
+            <div class="nav-logo">赛博人物志</div>
+            <!-- 右侧导航菜单 -->
+            <div class="nav-links">
+                <a href="#" class="nav-item">首页</a>
+                <a href="#" class="nav-item">年度最佳人物</a>
+                <a href="#" class="nav-item">人物名录<span class="badge">热</span></a>
+                <a href="#" class="nav-item">分类图鉴</a>
+                <a href="#" class="nav-item">最新人物<span class="badge">新</span></a>
+                <a href="#" class="nav-item">移动端</a>
+                <a href="#" class="nav-item">关于我们</a>
+            </div>
+        </nav>
+
+        <!-- ========== Banner横幅区域 ========== -->
+        <div class="banner-box">   
+            <!-- 引用1280.avif图片作为Banner背景 -->
+            <img src="D:\web\人物志\1280.avif" alt="Banner Image" style="width: 100%; height: auto;">
+            <!-- Banner上的文字内容 -->
+            <div class="banner-text">人类群星闪耀时刻</div>
+        </div>
+
+        <br>
+
+        <!-- ========== 核心栏目区域 ========== -->
+        <div class="container">
+            <!-- 栏目标题 -->
+            <h2 class="section-title">核心栏目</h2>
+            <!-- 栏目网格布局 -->
+            <div class="grid">
+                <!-- 栏目链接1 -->
+                <a href="#" class="grid-item">最近资讯</a>
+                
+                <!-- 栏目链接2 -->
+                <a href="#" class="grid-item">赛博人物录</a>
+                
+                <!-- 栏目链接3 -->
+                <a href="#" class="grid-item">年度最佳人物</a>
+            </div>
+        </div>
+
+        <!-- ========== 页脚区域 ========== -->
+        <div class="footer">
+            <p>&copy; 2024 赛博人物志平台 版权所有</p>
+            <p>记录人类群星闪耀时刻</p>
+        </div>
+    </div>
+</body>
+</html>

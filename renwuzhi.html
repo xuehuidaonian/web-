@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人物志平台</title>
+    <style>
+        /* 清除所有默认边距，包括body的 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .cyber-nav {
+        display: flex; /* 让 Logo 和导航链接水平排列 */
+    
+        align-items: center; /* 垂直居中 */
+        background: linear-gradient(90deg, #1a1a2e, #2c2c54, #3a3a6a);
+        padding: 10px 20px; /* 内边距，让内容不贴边 */
+        color: #fff;
+        width: 100%;
+        }
+
+        .nav-logo {
+        font-size: 5rem; /* 字号放大 */
+        font-weight: bold;
+        font-family: "KaiTi", "STKaiti", serif; /* 仿书法字体 */
+        color: #fff;
+        text-shadow: 0 0 10px rgba(255,255,255,0.5); /* 轻微发光效果 */
+        margin-right: 40px; /* 和导航链接拉开距离 */
+        }
+        .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px; /* 导航项之间的间距 */
+        flex: 1; /* 占满剩余空间 */
+        }
+
+        .nav-item {
+            position: relative; /* 给角标做定位用 */
+            color: #fff;
+            text-decoration: none; /* 去掉下划线 */
+            font-size: 2rem;
+            padding: 5px 0;
+            transition: all 0.3s ease; /* 过渡动画，hover 更丝滑 */
+        }
+            .nav-item:hover {
+            color: #ffcc00; /* hover 变黄色 */
+            text-shadow: 0 0 8px #ffcc00; /* hover 发光 */
+         }
+      
+         /* 热/新小角标样式 */
+        .badge {
+            position: absolute;     /* 绝对定位 */
+            top: -6px;              /* 往上挪 */
+            right: -12px;           /* 往右挪 */
+            background: #ff0000;    /* 蓝色小标签 */
+            color: white;           /* 白色文字 */
+            font-size: 15px;        /* 小字 */
+            padding: 2px 5px;       /* 内边距 */
+            border-radius: 3px;      /* 圆角 */
+        }
+
+        .banner-box {
+            position: relative;
+             width: 100%;
+        }
+        .banner-box img {
+             width: 100%;
+             height: auto;
+            display: block;
+        }
+
+        .banner-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ffffff;
+            font-size: 150px;
+            font-weight: bold;
+
+            /* 不换行 */
+            white-space: nowrap;
+
+            /* 金黄色发光！ */
+            text-shadow: 
+                0 0 5px #ffd000,
+                0 0 15px #ffd000,
+                0 0 25px #ff9900,
+                0 0 35px #ff9900;
+        }
+
+
+
+
+
+                /* ========== 仿官网栏目板块区域（核心修改部分） ========== */
+        /* 整体内容容器，控制页面主体宽度并居中 */
+        .container {
+            width: 1200px;      /* 固定宽度，和参考网站一致 */
+            margin: 0 auto;     /* 容器水平居中 */
+        }
+
+        /* 栏目标题样式（左侧带竖线标识） */
+        .section-title {
+            font-size: 28px;            /* 标题字体大小 */
+            font-weight: bold;          /* 标题加粗 */
+            color: #333;                /* 标题深灰色 */
+            padding-left: 15px;         /* 文字左侧内边距 */
+            border-left: 5px solid #2c2c54; /* 左侧蓝色竖线 */
+            margin: 50px 0 20px;        /* 上下外边距 */
+        }
+
+            /* 网格布局： 四行单列（竖排4个） */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 🔥 只显示1列 = 竖排四行 */
+            gap: 15px;                 /* 每行之间的间距 */
+            margin-bottom: 60px;
+        }
+
+        /* 单个栏目板块方块样式 */
+        .grid-item {
+            background: #eeeeee;        /* 板块默认浅灰背景 */
+            border: 1px solid #ddd;     /* 浅灰色边框 */
+            height: 90px;               /* 板块固定高度 */
+            display: flex;              /* 弹性布局 */
+            align-items: center;        /* 内部文字垂直居中 */
+            justify-content: center;    /* 内部文字水平居中 */
+            font-size: 24px;            /* 板块文字大小 */
+            color: #222;                /* 板块文字深灰色 */
+            text-decoration: none;      /* 去掉链接下划线 */
+            transition: 0.3s;           /* 悬浮动画过渡 */
+        }
+        /* 鼠标悬浮板块样式 */
+        .grid-item:hover {
+            background: #2c2c54;    /* 背景变为深蓝色 */
+            color: #fff;            /* 文字变为白色 */
+        }
+
+    </style>
+</head>
+<body>
+    <div>
+         <!-- 导航栏主体 -->
+        <nav class="cyber-nav">
+            <!-- 左侧大标题 -->
+            <div class="nav-logo">赛博人物志</div>
+            <!-- 右侧导航菜单 -->
+            <div class="nav-links">
+                <a href="#" class="nav-item">首页</a>
+                <a href="#" class="nav-item">年度最佳人物</a>
+                <a href="#" class="nav-item">人物名录<span class="badge">热</span></a>
+                <a href="#" class="nav-item">分类图鉴</a>
+                <a href="#" class="nav-item">最新人物<span class="badge">新</span></a>
+                <a href="#" class="nav-item">移动端</a>
+                <a href="#" class="nav-item">关于我们</a>
+            </div>
+        </nav>
+        <div class="banner-box">   
+            <img src="D:\web\人物志\1280.avif" alt="Banner Image" style="width: 100%; height: auto;">
+            <div class="banner-text">人类群星闪耀时刻</div>
+        </div>
+        <br>
+         <div class="container">
+            <h2 class="section-title">核心栏目</h2>
+            <div class="grid">
+                <a href="#" class="grid-item">最近资讯</a>
+                
+                <a href="#" class="grid-item">赛博人物录</a>
+                
+                <a href="#" class="grid-item">年度最佳人物</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虚实事纪 - 人物志平台</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            background: linear-gradient(180deg, #0f0c29 0%, #1a1a2e 30%, #2c2c54 60%, #f5f7fa 60%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* ========== 导航栏 ========== */
+        .cyber-nav {
+            display: flex; align-items: center;
+            background: linear-gradient(90deg, #1a1a2e, #2c2c54, #3a3a6a);
+            padding: 10px 20px; color: #fff; width: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .nav-logo {
+            font-size: 2em; font-weight: bold;
+            font-family: "KaiTi","STKaiti",serif;
+            color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5);
+            margin-right: 40px;
+        }
+        .nav-links { display: flex; align-items: center; gap: 30px; flex: 1; }
+        .nav-item {
+            position: relative; color: #fff; text-decoration: none;
+            font-size: 2rem; padding: 5px 0; transition: all 0.3s ease;
+        }
+        .nav-item:hover { color: #ffcc00; text-shadow: 0 0 8px #ffcc00; }
+        .nav-item.active { color: #ffcc00; font-weight: bold; }
+        .badge {
+            position: absolute; top: -6px; right: -12px;
+            background: #ff0000; color: #fff; font-size: 15px;
+            padding: 2px 5px; border-radius: 3px; font-weight: bold;
+        }
+
+        /* ========== Hero 区域 ========== */
+        .hero {
+            text-align: center; padding: 60px 20px 40px;
+            color: #fff;
+            background: linear-gradient(180deg, #1a1a2e 0%, #2c2c54 100%);
+        }
+        .hero-icon { font-size: 56px; margin-bottom: 12px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        .hero h1 {
+            font-size: 42px; font-weight: bold; margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffcc00, #ff6b6b, #667eea);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle { font-size: 16px; color: rgba(255,255,255,0.6); letter-spacing: 2px; }
+
+        /* ========== 统计条 ========== */
+        .stats-bar {
+            display: flex; justify-content: center; gap: 50px;
+            padding: 20px 0; margin: 0 auto 30px;
+            max-width: 600px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 28px; font-weight: bold; color: #ffcc00; }
+        .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+        /* ========== 容器 ========== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title {
+            font-size: 28px; font-weight: bold; color: #333;
+            padding-left: 15px; border-left: 5px solid #667eea;
+            margin: 50px 0 10px;
+        }
+        .section-desc { color: #999; font-size: 14px; margin-bottom: 30px; }
+
+        /* ========== 人物卡片网格 ========== */
+        .person-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px; margin-bottom: 60px;
+        }
+        .person-card {
+            background: #fff; border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+            animation: cardIn 0.5s ease both;
+        }
+        .person-card:nth-child(1){animation-delay:0.05s}
+        .person-card:nth-child(2){animation-delay:0.1s}
+        .person-card:nth-child(3){animation-delay:0.15s}
+        .person-card:nth-child(4){animation-delay:0.2s}
+        .person-card:nth-child(5){animation-delay:0.25s}
+        .person-card:nth-child(6){animation-delay:0.3s}
+        .person-card:nth-child(7){animation-delay:0.35s}
+        .person-card:nth-child(8){animation-delay:0.4s}
+        .person-card:nth-child(9){animation-delay:0.45s}
+        .person-card:nth-child(10){animation-delay:0.5s}
+        .person-card:nth-child(11){animation-delay:0.55s}
+        .person-card:nth-child(12){animation-delay:0.6s}
+        .person-card:nth-child(13){animation-delay:0.65s}
+        .person-card:nth-child(14){animation-delay:0.7s}
+        .person-card:nth-child(15){animation-delay:0.75s}
+        .person-card:nth-child(16){animation-delay:0.8s}
+        .person-card:nth-child(17){animation-delay:0.85s}
+        .person-card:nth-child(18){animation-delay:0.9s}
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .person-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        .person-header {
+            background: linear-gradient(135deg, #2c2c54 0%, #3a3a6a 100%);
+            padding: 20px; color: #fff;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .person-avatar {
+            width: 64px; height: 64px; min-width: 64px; min-height: 64px;
+            border-radius: 50%; border: 3px solid rgba(255,255,255,0.4);
+            object-fit: cover; flex-shrink: 0;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            transition: transform 0.3s ease;
+        }
+        .person-card:hover .person-avatar { transform: scale(1.1) rotate(-5deg); }
+        .person-header-text { flex: 1; }
+        .person-name { font-size: 22px; font-weight: bold; margin-bottom: 8px; color: #fff; }
+        .person-tags {
+            display: inline-block; background: rgba(255,255,255,0.2);
+            padding: 5px 12px; border-radius: 20px;
+            font-size: 13px; color: #ffcc00;
+        }
+        .person-body { padding: 20px; }
+        .person-description {
+            font-size: 14px; line-height: 1.75; color: #555;
+            margin-bottom: 14px; text-align: justify;
+        }
+
+        /* ========== 分类标签 ========== */
+        .xushi-tag {
+            display: inline-block; padding: 5px 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff; border-radius: 15px;
+            font-size: 12px; margin-right: 8px; margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+        .xushi-tag:hover { transform: scale(1.05); box-shadow: 0 2px 8px rgba(102,126,234,0.4); }
+
+        /* ========== 视频链接 ========== */
+        .xushi-video-links {
+            margin-top: 14px; padding-top: 14px;
+            border-top: 1px dashed #e0e0e0;
+        }
+        .xushi-video-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 18px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: #fff; text-decoration: none;
+            border-radius: 20px; font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        .xushi-video-link::before { content: '🎬'; }
+        .xushi-video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(238,90,36,0.4);
+        }
+
+        /* ========== 回到顶部 ========== */
+        .back-to-top {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 44px; height: 44px; border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff; font-size: 22px; border: none;
+            cursor: pointer; box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+            opacity: 0; visibility: hidden;
+            transition: all 0.3s ease; z-index: 999;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(102,126,234,0.5); }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            background: #1a1a2e; color: #fff;
+            text-align: center; padding: 30px 0; margin-top: 50px;
+        }
+        .footer p { font-size: 14px; margin: 8px 0; opacity: 0.7; }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 32px; }
+            .person-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+        }
+        @media (max-width: 768px) {
+            .container { width: 100%; padding: 0 15px; }
+            .nav-logo { font-size: 2rem; margin-right: 20px; }
+            .nav-links { gap: 15px; }
+            .nav-item { font-size: 1rem; }
+            .hero { padding: 40px 15px 30px; }
+            .hero h1 { font-size: 26px; }
+            .hero-icon { font-size: 40px; }
+            .stats-bar { gap: 25px; }
+            .person-grid { grid-template-columns: 1fr; gap: 20px; }
+            .section-title { font-size: 22px; }
+            .back-to-top { bottom: 20px; right: 20px; width: 38px; height: 38px; font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+        <nav class="cyber-nav">
+        <div class="nav-logo">赛博人物志</div>
+        <div class="nav-links">
+            <a href="renwuzhi_final.html" class="nav-item ">首页</a>
+            <a href="news.html" class="nav-item ">最近资讯</a>
+            <a href="archive.html" class="nav-item ">赛博档案库<span class="badge">热</span></a>
+            <a href="xushi.html" class="nav-item active">虚实事纪</a>
+            <a href="saibo.html" class="nav-item ">赛博永生（二创）<span class="badge">新</span></a>
+            <a href="about.html" class="nav-item ">年度最佳人物（关于我们）</a>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <div class="hero">
+        <div class="hero-icon">📜</div>
+        <h1>虚实事纪</h1>
+        <p class="hero-subtitle">记录鬼畜圈真实事件与虚构创作交织的奇闻轶事</p>
+        <div class="stats-bar">
+            <div class="stat-item"><div class="stat-num">18</div><div class="stat-label">收录人物</div></div>
+            <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">风格分类</div></div>
+            <div class="stat-item"><div class="stat-num">18+</div><div class="stat-label">事纪视频</div></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="xushi-shiji" class="section">
+            <div class="person-grid">
+<!-- 葛平（葛叔/葛炮） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/葛平.png" alt="葛平">
+                        <div class="person-header-text">
+                            <h3 class="person-name">葛平</h3>
+                            
+                        <span class="person-tags">葛叔/葛炮</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">凭借采访绕口令"八百标兵奔北坡"、自我介绍名场面爆火，是B站第一个规模化鬼畜人物。十年来二创从未断更，所有鬼畜UP主入门必用素材，奠定中文鬼畜混音体系基础。</p>
+                        <span class="xushi-tag">配音演员</span><span class="xushi-tag">绕口令</span><span class="xushi-tag">初代鬼畜</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1tx411c7vm?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 元首（希特勒） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/元首.png" alt="元首">
+                        <div class="person-header-text">
+                            <h3 class="person-name">元首</h3>
+                            
+                        <span class="person-tags">希特勒</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">产出"我到河北省来""气死偶嘞""搞比利"等传世空耳，是全网使用次数最多、跨度最长的影视鬼畜素材，十年热度不衰，适配填词、剧情、搞笑、燃向所有风格。</p>
+                        <span class="xushi-tag">影视空耳</span><span class="xushi-tag">传世素材</span><span class="xushi-tag">全风格适配</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV18g41157hc?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 金坷垃三人组 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/金坷垃三人组.png" alt="金坷垃三人组">
+                        <div class="person-header-text">
+                            <h3 class="person-name">金坷垃三人组</h3>
+                            
+                        <span class="person-tags">广告天团 · 肥料三巨头</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">凭借"金坷垃好处都有啥"洗脑台词全网封神，开创广告鬼畜流派，无数经典合唱鬼畜出自该素材，是鬼畜区节奏适配度天花板级素材。</p>
+                        <span class="xushi-tag">广告鬼畜</span><span class="xushi-tag">洗脑台词</span><span class="xushi-tag">合唱神作</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1Pp4y1L7At?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 诸葛亮/唐国强 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/诸葛亮.png" alt="诸葛亮/唐国强">
+                        <div class="person-header-text">
+                            <h3 class="person-name">诸葛亮/唐国强</h3>
+                            
+                        <span class="person-tags">鬼畜军师 · 骂战天花板</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"我从未见过如此厚颜无耻之人"名场面爆火，和王司徒对线片段成为三国鬼畜核心素材，衍生无数说唱、对线、填词二创，是影视台词鬼畜标杆。</p>
+                        <span class="xushi-tag">影视台词</span><span class="xushi-tag">对线名场面</span><span class="xushi-tag">三国鬼畜</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1Aj411A71F?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 刘醒&梁非凡 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/梁非凡.png" alt="刘醒&梁非凡">
+                        <div class="person-header-text">
+                            <h3 class="person-name">刘醒&梁非凡</h3>
+                            
+                        <span class="person-tags">吔屎名场面 · 港剧对线鼻祖</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"吔屎啦梁非凡"传世名场面爆红，成为全网吵架整活标配素材，节奏魔性、记忆点极强，传唱度极高。</p>
+                        <span class="xushi-tag">港剧经典</span><span class="xushi-tag">吵架整活</span><span class="xushi-tag">节奏魔性</span>
+                        <div class="xushi-video-links">
+                            <a href="https://b23.tv/FmdShIr" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 金馆长（崔成国） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/金馆长.png" alt="金馆长">
+                        <div class="person-header-text">
+                            <h3 class="person-name">金馆长</h3>
+                            
+                        <span class="person-tags">崔成国</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">魔性大笑片段全网刷屏，成为互联网初代表情包霸主，鬼畜剪辑、调速、配乐使用率极高，是搞笑鬼畜常青树。</p>
+                        <span class="xushi-tag">表情包鼻祖</span><span class="xushi-tag">魔性笑声</span><span class="xushi-tag">搞笑常青树</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1xx411c7mC?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 波澜哥（唐林康） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/波澜哥.png" alt="波澜哥">
+                        <div class="person-header-text">
+                            <h3 class="person-name">波澜哥</h3>
+                            
+                        <span class="person-tags">唐林康</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">现场演唱"你掀起波澜抛弃了我"全程跑调破音，魔性唱腔爆红全网，成为唱功翻车类鬼畜标志性素材，无数调音修复、魔改二创。</p>
+                        <span class="xushi-tag">唱功翻车</span><span class="xushi-tag">跑调破音</span><span class="xushi-tag">调音二创</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1Rx411v7zj?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- Van样（范·达克霍姆） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/Van样.png" alt="Van样">
+                        <div class="person-header-text">
+                            <h3 class="person-name">Van样</h3>
+                            
+                        <span class="person-tags">范·达克霍姆</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"DEEP♂DARK♂FANTASY"经典台词出圈，成为暗黑系哲学鬼畜代表，风格独树一帜，二创质感极高。</p>
+                        <span class="xushi-tag">哲学鬼畜</span><span class="xushi-tag">暗黑系</span><span class="xushi-tag">质感二创</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1BF411t7m9?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 王境泽 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/王境泽.png" alt="王境泽">
+                        <div class="person-header-text">
+                            <h3 class="person-name">王境泽</h3>
+                            
+                        <span class="person-tags">真香定律创始人 · 反差鬼畜之王</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">节目中"饿死不吃炒饭"转头疯狂干饭名场面爆火，创造全网通用"真香定律"，是反转打脸类鬼畜第一素材。</p>
+                        <span class="xushi-tag">真香定律</span><span class="xushi-tag">反转打脸</span><span class="xushi-tag">综艺名场面</span>
+                        <div class="xushi-video-links">
+                            <a href="https://b23.tv/BW1jnjQ" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 渣渣辉（张家辉） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/渣渣辉.png" alt="渣渣辉">
+                        <div class="person-header-text">
+                            <h3 class="person-name">渣渣辉</h3>
+                            
+                        <span class="person-tags">张家辉</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"大渣好我系渣渣辉，贪玩蓝月"全网爆火，港普台词被疯狂混音填词，是游戏广告鬼畜永远的顶流。</p>
+                        <span class="xushi-tag">游戏广告</span><span class="xushi-tag">港普台词</span><span class="xushi-tag">混音神作</span>
+                        <div class="xushi-video-links">
+                            <a href="https://v.douyin.com/0os4jFdnXdE/" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 雷军 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/雷军.png" alt="雷军">
+                        <div class="person-header-text">
+                            <h3 class="person-name">雷军</h3>
+                            
+                        <span class="person-tags">鬼畜CEO · 魔性英文</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">印度发布会《Are you OK》调音神曲全网破亿播放，成为企业家鬼畜第一人，历年发布会素材持续高频二创。</p>
+                        <span class="xushi-tag">企业家鬼畜</span><span class="xushi-tag">魔性英文</span><span class="xushi-tag">发布会素材</span>
+                        <div class="xushi-video-links">
+                            <a href="https://v.douyin.com/jjCBZ-H3ZEU/" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 蔡徐坤（宗主） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/蔡徐坤.png" alt="蔡徐坤">
+                        <div class="person-header-text">
+                            <h3 class="person-name">蔡徐坤</h3>
+                            
+                        <span class="person-tags">宗主</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"只因你太美"空耳爆火，篮球舞成为全网最万能鬼畜素材，适配换脸、卡点、填词、整活所有风格，常年霸榜鬼畜区。</p>
+                        <span class="xushi-tag">空耳爆火</span><span class="xushi-tag">篮球舞</span><span class="xushi-tag">全能素材</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1ct4y1n7t9?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 马保国 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/马保国.png" alt="马保国">
+                        <div class="person-header-text">
+                            <h3 class="person-name">马保国</h3>
+                            
+                        <span class="person-tags">武德宗师 · 闪电五连鞭</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">比武被快速KO后复盘视频爆火，"年轻人不讲武德""耗子尾汁""闪电五连鞭"全网刷屏，成为年度现象级鬼畜。</p>
+                        <span class="xushi-tag">比武翻车</span><span class="xushi-tag">闪电五连鞭</span><span class="xushi-tag">现象级鬼畜</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1584y1N7cR/?share_source=copy_web" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 冬泳怪鸽（黄春生） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/冬泳怪鸽.png" alt="冬泳怪鸽">
+                        <div class="person-header-text">
+                            <h3 class="person-name">冬泳怪鸽</h3>
+                            
+                        <span class="person-tags">黄春生</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">一句"奥利给"传遍全网，正能量打气片段被海量混音填词，是全网唯一正能量治愈系鬼畜顶流。</p>
+                        <span class="xushi-tag">正能量</span><span class="xushi-tag">奥利给</span><span class="xushi-tag">治愈系鬼畜</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1Zr4y1D7cf/?share_source=copy_web" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 丁真（珍珠） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/丁真.png" alt="丁真">
+                        <div class="person-header-text">
+                            <h3 class="person-name">丁真</h3>
+                            
+                        <span class="person-tags">珍珠</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">素颜采访意外爆红，赛马、微笑片段被大量AI换脸、混音、治愈向鬼畜二创，成为温柔系鬼畜代表。</p>
+                        <span class="xushi-tag">素颜爆红</span><span class="xushi-tag">AI换脸</span><span class="xushi-tag">温柔系鬼畜</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1VRABehEzm/?share_source=copy_web" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- 刘华强 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/刘华强.png" alt="刘华强">
+                        <div class="person-header-text">
+                            <h3 class="person-name">刘华强</h3>
+                            
+                        <span class="person-tags">瓜摊战神 · 2026鬼畜顶流</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"这瓜保熟吗"老梗新火，2026年全网AI二创大爆发，《萨日朗》卡点、无伤反杀系列播放量破亿，登顶年度鬼畜顶流。</p>
+                        <span class="xushi-tag">AI二创</span><span class="xushi-tag">年度顶流</span><span class="xushi-tag">瓜摊战神</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV15L411p7M8/?share_source=copy_web" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- king -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/king.png" alt="king">
+                        <div class="person-header-text">
+                            <h3 class="person-name">king</h3>
+                            
+                        <span class="person-tags">独眼沧桑男神 · emo语录天花板</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">独眼头像全网表情包刷屏，沧桑语录被大量鬼畜混剪，是抽象emo鬼畜代表。</p>
+                        <span class="xushi-tag">表情包刷屏</span><span class="xushi-tag">emo语录</span><span class="xushi-tag">抽象鬼畜</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1hCRCB5ELx?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+
+<!-- Coke(蒋帅) -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/Coke.png" alt="Coke(蒋帅)">
+                        <div class="person-header-text">
+                            <h3 class="person-name">Coke(蒋帅)</h3>
+                            
+                        <span class="person-tags">白面具男神 · 尼斯湖水怪</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">尼斯湖水怪表情包全网刷屏，面具造型+语录成为2025新晋爆火鬼畜素材。</p>
+                        <span class="xushi-tag">面具造型</span><span class="xushi-tag">表情包</span><span class="xushi-tag">新晋爆火</span>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1DFNTzPEAk/?share_source=copy_web" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+            
+</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 赛博人物志 | 虚实事纪</p>
+        <p>记录每一个值得铭记的鬼畜瞬间</p>
+    </div>
+
+    <!-- 回到顶部 -->
+    <button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
+
+    <script>
+    (function(){
+        var btn = document.getElementById('backToTop');
+        window.addEventListener('scroll', function(){
+            btn.classList.toggle('visible', window.scrollY > 400);
+        });
+        btn.addEventListener('click', function(){
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
+    </script>
+</body>
+</html>

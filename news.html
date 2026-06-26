@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最近资讯 - 人物志平台</title>
+    <style>
+        /* ========== 全局重置 ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* ========== 顶部导航栏 ========== */
+        .cyber-nav {
+            display: flex; align-items: center;
+            background: linear-gradient(90deg, #1a1a2e, #2c2c54, #3a3a6a);
+            padding: 10px 20px; color: #fff; width: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        /* 左侧Logo */
+        .nav-logo { font-size: 2em; font-weight: bold; font-family: "KaiTi", serif; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); margin-right: 40px; text-decoration: none; }
+        /* 右侧导航链接容器 */
+        .nav-links { display: flex; align-items: center; gap: 30px; flex: 1; }
+        /* 单个导航项 */
+        .nav-item { position: relative; color: #fff; text-decoration: none; font-size: 2rem; padding: 5px 0; transition: all 0.3s ease; }
+        .nav-item:hover { color: #ffcc00; text-shadow: 0 0 8px #ffcc00; }
+        /* 当前页面高亮 */
+        .nav-item.active { color: #ffcc00; border-bottom: 2px solid #ffcc00; }
+        /* 导航角标（热/新） */
+        .badge { position: absolute; top: -6px; right: -12px; background: #ff0000; color: white; font-size: 15px; padding: 2px 5px; border-radius: 3px; font-weight: bold; }
+
+        /* ========== 页面主体容器 ========== */
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+
+        /* 页面标题 */
+        .section-title {
+            font-size: 28px; font-weight: bold; color: #2c2c54;
+            border-left: 5px solid #667eea; padding-left: 15px; margin-bottom: 25px;
+        }
+
+        /* ========== 资讯列表 ========== */
+        .news-list { background: #fff; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); overflow: hidden; }
+        /* 单条资讯 */
+        .news-item { padding: 20px; border-bottom: 1px solid #eee; transition: all 0.3s ease; cursor: pointer; }
+        .news-item:hover { background: #f8f9fa; transform: translateX(5px); }
+        .news-item:last-child { border-bottom: none; }
+        /* 资讯标题 */
+        .news-title { font-size: 18px; font-weight: bold; color: #2c2c54; margin-bottom: 10px; }
+        /* 资讯描述 */
+        .news-description { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 8px; }
+        /* 资讯元信息（时间、来源） */
+        .news-meta { font-size: 12px; color: #999; }
+
+        /* ========== 底部更多链接 ========== */
+        .news-more { text-align: center; padding: 16px 20px; border-top: 1px solid #eee; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+        /* B站/抖音跳转按钮 */
+        .news-more a { display: inline-block; padding: 10px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; text-decoration: none; border-radius: 25px; font-size: 14px; font-weight: 500; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); }
+        .news-more a:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.45); opacity: 0.9; }
+
+        /* ========== 页脚 ========== */
+        .footer { background: #1a1a2e; color: #fff; text-align: center; padding: 30px 0; margin-top: 50px; }
+        .footer p { font-size: 16px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <!-- ========== 顶部导航栏 ========== -->
+        <nav class="cyber-nav">
+        <div class="nav-logo">赛博人物志</div>
+        <div class="nav-links">
+            <a href="renwuzhi_final.html" class="nav-item ">首页</a>
+            <a href="news.html" class="nav-item active">最近资讯</a>
+            <a href="archive.html" class="nav-item ">赛博档案库<span class="badge">热</span></a>
+            <a href="xushi.html" class="nav-item ">虚实事纪</a>
+            <a href="saibo.html" class="nav-item ">赛博永生（二创）<span class="badge">新</span></a>
+            <a href="about.html" class="nav-item ">年度最佳人物（关于我们）</a>
+        </div>
+    </nav>
+
+    <!-- ========== 页面主体内容 ========== -->
+    <div class="container">
+        <h2 class="section-title">最近资讯</h2>
+        <div class="news-list">
+            <!-- 资讯1 -->
+            <div class="news-item">
+                <h3 class="news-title">"我最讨厌的就是事后道歉"</h3>
+                <p class="news-description">上海第二工业大学一名被同学称为"杀哥"的学生，因课堂上的一段即兴发言视频在抖音、B站迅速传播。其独特的方言口音、炸裂的节奏感和魔性表情被大量二创，衍生出"杀哥语录""杀哥RAP"等系列鬼畜作品，成为2026年校园鬼畜新晋顶流。</p>
+                <p class="news-meta">发布时间：2026-05-26 | 来源：B站/抖音</p>
+            </div>
+            <!-- 资讯2 -->
+            <div class="news-item">
+                <h3 class="news-title">曾经的王king</h3>
+                <p class="news-description">B站鬼畜区近期涌现大量"曾经的王"主题二创作品，将经典RAP与鬼畜手法深度融合。UP主通过变速、循环、卡点等手法重新演绎"我曾是王，如今落魄"的经典段落，魔性旋律搭配夸张剪辑引发全网模仿，成为2026年最具代表性的鬼畜新梗之一。</p>
+                <p class="news-meta">发布时间：2026-05-25 | 来源：B站/抖音</p>
+            </div>
+            <!-- 资讯3 -->
+            <div class="news-item">
+                <h3 class="news-title">"雷德王还有三小时到达战场"</h3>
+                <p class="news-description">B站鬼畜区近期涌现"止战之殇"系列作品，将奥特曼经典怪兽雷德王与汉堡元素进行抽象拼接。UP主通过鬼畜手法将雷德王的咆哮与吃汉堡的魔性画面无缝衔接，搭配洗脑BGM创造出令人上头的荒诞喜剧效果，被网友誉为"2026年抽象二创天花板"，播放量持续飙升。</p>
+                <p class="news-meta">发布时间：2026-05-24 | 来源：B站/抖音</p>
+            </div>
+            <!-- 资讯4 -->
+            <div class="news-item">
+                <h3 class="news-title">"哥的冷酷，零下八度"</h3>
+                <p class="news-description">海绵宝宝经典台词"酷"配合魔性表情在抖音突然翻红，B站UP主迅速跟进将其升级为鬼畜大作。海绵宝宝说"酷"的片段被循环、变调、卡点拼接，衍生出电音版、RAP版、硬核摇滚版等数十种风格，童年回忆秒变洗脑神曲，播放量持续飙升。</p>
+                <p class="news-meta">发布时间：2026-05-23 | 来源：抖音/B站</p>
+            </div>
+            <!-- 资讯5 -->
+            <div class="news-item">
+                <h3 class="news-title">"轻松绷住"成五月爆梗</h3>
+                <p class="news-description">"轻松绷住"成为2026年5月B站鬼畜区最新热梗，以其独特的语义和魔性传播力迅速席卷全网。同期还有"眼睛瞎在机机上""鸽哥演讲""想钱想疯了"等新梗持续发酵，鬼畜区呈现出新老素材百花齐放的繁荣态势，UP主创作热情空前高涨。</p>
+                <p class="news-meta">发布时间：2026-05-22 | 来源：B站/抖音</p>
+            </div>
+            <!-- 底部跳转按钮：B站/抖音热搜 -->
+            <div class="news-more">
+                <a href="https://www.bilibili.com/v/popular/all" target="_blank">B站热搜</a>
+                <a href="https://www.douyin.com/hot" target="_blank" style="background: linear-gradient(135deg, #fe2c55 0%, #ff4d6a 100%); box-shadow: 0 4px 12px rgba(254, 44, 85, 0.3);">抖音热搜</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 页脚 ========== -->
+    <div class="footer">
+        <p>&copy; 2026 赛博人物志平台 版权所有</p>
+        <p>记录人类群星闪耀时刻</p>
+    </div>
+</body>
+</html>

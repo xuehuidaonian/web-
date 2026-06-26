@@ -1,0 +1,966 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- 设置字符编码为UTF-8，支持中文显示 -->
+    <meta charset="UTF-8">
+    <!-- 设置视口，使页面在移动设备上正常显示 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 网页标题 -->
+    <title>人物志平台</title>
+    <style>
+        /* ========== 全局样式重置 ========== */
+        /* 清除所有默认边距，包括body的 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* 使用border-box盒模型 */
+        }
+        
+        /* body样式设置 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", Arial, sans-serif; /* 设置默认字体 */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* 渐变背景 */
+        }
+
+        /* ========== 导航栏样式 ========== */
+        .cyber-nav {
+            display: flex; /* 让 Logo 和导航链接水平排列 */
+            align-items: center; /* 垂直居中 */
+            background: linear-gradient(90deg, #1a1a2e, #2c2c54, #3a3a6a); /* 渐变背景色 */
+            padding: 10px 20px; /* 内边距，让内容不贴边 */
+            color: #fff;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3); /* 添加阴影效果 */
+            position: sticky; /* 固定定位 */
+            top: 0; /* 顶部对齐 */
+            z-index: 1000; /* 层级最高 */
+        }
+
+        /* Logo样式 */
+        .nav-logo {
+            font-size: 2em; /* 字号放大 */
+            font-weight: bold;
+            font-family: "KaiTi", "STKaiti", serif; /* 仿书法字体 */
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5); /* 轻微发光效果 */
+            margin-right: 40px; /* 和导航链接拉开距离 */
+        }
+        
+        /* 导航链接容器 */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px; /* 导航项之间的间距 */
+            flex: 1; /* 占满剩余空间 */
+        }
+
+        /* 单个导航项样式 */
+        .nav-item {
+            position: relative; /* 给角标做定位用 */
+            color: #fff;
+            text-decoration: none; /* 去掉下划线 */
+            font-size: 2rem;
+            padding: 5px 0;
+            transition: all 0.3s ease; /* 过渡动画，hover 更丝滑 */
+        }
+        
+        /* 导航项悬停效果 */
+        .nav-item:hover {
+            color: #ffcc00; /* hover 变黄色 */
+            text-shadow: 0 0 8px #ffcc00; /* hover 发光 */
+        }
+      
+        /* 热/新小角标样式 */
+        .badge {
+            position: absolute;     /* 绝对定位 */
+            top: -6px;              /* 往上挪 */
+            right: -12px;           /* 往右挪 */
+            background: #ff0000;    /* 红色小标签 */
+            color: white;           /* 白色文字 */
+            font-size: 15px;        /* 小字 */
+            padding: 2px 5px;       /* 内边距 */
+            border-radius: 3px;      /* 圆角 */
+            font-weight: bold;      /* 加粗 */
+        }
+
+        /* ========== Banner横幅区域样式 ========== */
+        .banner-box {
+            position: relative; /* 相对定位，为绝对定位的文字提供参考 */
+            width: 100%;
+            overflow: hidden; /* 隐藏溢出内容 */
+        }
+        
+        /* Banner图片样式 */
+        .banner-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Banner文字样式 */
+        .banner-text {
+            position: absolute; /* 绝对定位 */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); /* 居中定位 */
+            color: #ffffff;
+            font-size: 150px;
+            font-weight: bold;
+            white-space: nowrap; /* 不换行 */
+            
+            /* 金黄色发光效果 */
+            text-shadow: 
+                0 0 5px #ffd000,
+                0 0 15px #ffd000,
+                0 0 25px #ff9900,
+                0 0 35px #ff9900;
+        }
+
+        /* ========== 仿官网栏目板块区域样式 ========== */
+        /* 整体内容容器，控制页面主体宽度并居中 */
+        .container {
+            width: 1200px;      /* 固定宽度，和参考网站一致 */
+            margin: 0 auto;     /* 容器水平居中 */
+            padding: 0 20px;    /* 左右内边距 */
+        }
+
+        /* 栏目标题样式（左侧带竖线标识） */
+        .section-title {
+            font-size: 28px;            /* 标题字体大小 */
+            font-weight: bold;          /* 标题加粗 */
+            color: #333;                /* 标题深灰色 */
+            padding-left: 15px;         /* 文字左侧内边距 */
+            border-left: 5px solid #2c2c54; /* 左侧蓝色竖线 */
+            margin: 50px 0 20px;        /* 上下外边距 */
+        }
+
+        /* 网格布局：四行单列（竖排4个） */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 只显示1列 = 竖排四行 */
+            gap: 15px;                 /* 每行之间的间距 */
+            margin-bottom: 60px;
+        }
+
+        /* 单个栏目板块方块样式 */
+        .grid-item {
+            background: #eeeeee;        /* 板块默认浅灰背景 */
+            border: 1px solid #ddd;     /* 浅灰色边框 */
+            height: 90px;               /* 板块固定高度 */
+            display: flex;              /* 弹性布局 */
+            align-items: center;        /* 内部文字垂直居中 */
+            justify-content: center;    /* 内部文字水平居中 */
+            font-size: 24px;            /* 板块文字大小 */
+            color: #222;                /* 板块文字深灰色 */
+            text-decoration: none;      /* 去掉链接下划线 */
+            transition: all 0.3s;       /* 悬浮动画过渡 */
+            border-radius: 5px;         /* 圆角边框 */
+            cursor: pointer;            /* 鼠标指针样式 */
+        }
+        
+        /* 鼠标悬浮板块样式 */
+        .grid-item:hover {
+            background: #2c2c54;    /* 背景变为深蓝色 */
+            color: #fff;            /* 文字变为白色 */
+            transform: translateY(-3px); /* 向上移动3px */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* 添加阴影 */
+        }
+
+        /* ========== 人物卡片展示区域样式 ========== */
+        /* 人物卡片网格布局 */
+        .person-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); /* 响应式网格布局 */
+            gap: 25px; /* 卡片之间的间距 */
+            margin-bottom: 60px;
+        }
+
+        /* 单个人物卡片样式 */
+        .person-card {
+            background: #fff; /* 白色背景 */
+            border-radius: 12px; /* 圆角边框 */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* 阴影效果 */
+            overflow: hidden; /* 隐藏溢出内容 */
+            transition: all 0.3s ease; /* 过渡动画 */
+        }
+
+        /* 人物卡片悬停效果 */
+        .person-card:hover {
+            transform: translateY(-5px); /* 向上移动 */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* 增强阴影 */
+        }
+
+        /* 人物卡片头部样式 */
+        .person-header {
+            background: linear-gradient(135deg, #2c2c54 0%, #3a3a6a 100%); /* 渐变背景 */
+            padding: 20px; /* 内边距 */
+            color: #fff; /* 白色文字 */
+            display: flex; /* 弹性布局 */
+            align-items: center; /* 垂直居中 */
+            gap: 15px; /* 头像和文字间距 */
+        }
+
+        /* 人物头像样式（统一尺寸） */
+        .person-avatar {
+            width: 64px;
+            height: 64px;
+            min-width: 64px;
+            min-height: 64px;
+            border-radius: 50%; /* 圆形头像 */
+            border: 3px solid rgba(255,255,255,0.4); /* 白色半透明边框 */
+            object-fit: cover; /* 图片填充 */
+            flex-shrink: 0; /* 不缩小 */
+            background: linear-gradient(135deg, #ffcc00, #ff9900); /* 默认渐变背景（图片加载失败时显示） */
+        }
+
+        /* 人物头部文字容器 */
+        .person-header-text {
+            flex: 1; /* 占满剩余空间 */
+        }
+
+        /* 人物姓名样式 */
+        .person-name {
+            font-size: 24px; /* 字体大小 */
+            font-weight: bold; /* 加粗 */
+            margin-bottom: 10px; /* 下边距 */
+            color: #fff; /* 白色文字 */
+        }
+
+        /* 人物标签样式 */
+        .person-tags {
+            display: inline-block; /* 行内块元素 */
+            background: rgba(255,255,255,0.2); /* 半透明白色背景 */
+            padding: 5px 12px; /* 内边距 */
+            border-radius: 20px; /* 圆角 */
+            font-size: 14px; /* 字体大小 */
+            color: #ffcc00; /* 黄色文字 */
+        }
+
+        /* 人物卡片主体样式 */
+        .person-body {
+            padding: 20px; /* 内边距 */
+        }
+
+        /* 人物描述样式 */
+        .person-description {
+            font-size: 15px; /* 字体大小 */
+            line-height: 1.6; /* 行高 */
+            color: #555; /* 深灰色文字 */
+            margin-bottom: 15px; /* 下边距 */
+            text-align: justify; /* 两端对齐 */
+        }
+
+        /* 人物信息容器样式 */
+        .person-info {
+            border-top: 1px solid #eee; /* 顶部边框 */
+            padding-top: 15px; /* 顶部内边距 */
+        }
+
+        /* 单个信息项样式 */
+        .info-item {
+            margin-bottom: 12px; /* 下边距 */
+            display: flex; /* 弹性布局 */
+            align-items: flex-start; /* 顶部对齐 */
+        }
+
+        /* 信息标签样式 */
+        .info-label {
+            font-weight: bold; /* 加粗 */
+            color: #2c2c54; /* 深蓝色 */
+            min-width: 80px; /* 最小宽度 */
+            font-size: 14px; /* 字体大小 */
+        }
+
+        /* 信息值样式 */
+        .info-value {
+            flex: 1; /* 占满剩余空间 */
+            color: #666; /* 深灰色 */
+            font-size: 14px; /* 字体大小 */
+            line-height: 1.5; /* 行高 */
+        }
+
+        /* ========== 新闻资讯区域样式 ========== */
+        /* 新闻列表容器 */
+        .news-list {
+            background: #fff; /* 白色背景 */
+            border-radius: 10px; /* 圆角边框 */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* 阴影效果 */
+            overflow: hidden; /* 隐藏溢出内容 */
+        }
+
+        /* 单个新闻项样式 */
+        .news-item {
+            padding: 20px; /* 内边距 */
+            border-bottom: 1px solid #eee; /* 底部边框 */
+            transition: all 0.3s ease; /* 过渡动画 */
+            cursor: pointer; /* 鼠标指针样式 */
+        }
+
+        /* 新闻项悬停效果 */
+        .news-item:hover {
+            background: #f8f9fa; /* 浅灰色背景 */
+            transform: translateX(5px); /* 向右移动 */
+        }
+
+        /* 新闻项最后一个去掉底部边框 */
+        .news-item:last-child {
+            border-bottom: none; /* 去掉底部边框 */
+        }
+
+        /* 新闻标题样式 */
+        .news-title {
+            font-size: 18px; /* 字体大小 */
+            font-weight: bold; /* 加粗 */
+            color: #2c2c54; /* 深蓝色 */
+            margin-bottom: 10px; /* 下边距 */
+        }
+
+        /* 新闻描述样式 */
+        .news-description {
+            font-size: 14px; /* 字体大小 */
+            color: #666; /* 深灰色 */
+            line-height: 1.6; /* 行高 */
+            margin-bottom: 8px; /* 下边距 */
+        }
+
+        /* 新闻元信息样式 */
+        .news-meta {
+            font-size: 12px; /* 字体大小 */
+            color: #999; /* 浅灰色 */
+        }
+
+        /* 查看更多按钮样式 */
+        .news-more {
+            text-align: center;
+            padding: 16px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .news-more a {
+            display: inline-block;
+            padding: 10px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        .news-more a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.45);
+            opacity: 0.9;
+        }
+
+        /* ========== 年度最佳人物区域样式 ========== */
+        /* 年度人物大卡片容器 */
+        
+        /* 年度人物大卡片样式 */
+        
+        /* 年度人物卡片悬停效果 */
+        
+        /* 年度人物卡片头部样式 */
+        
+        /* 年度人物姓名样式 */
+        
+        /* 年度人物标签样式 */
+        
+        /* 年度人物描述样式 */
+        
+        /* 年度人物信息容器样式 */
+        
+        /* 年度人物信息项样式 */
+        
+        /* 年度人物信息标签样式 */
+        
+        /* 年度人物信息值样式 */
+        
+        /* 年度人物装饰元素 */
+        
+        /* ========== 虚实事纪区域样式 ========== */
+        
+        
+        
+        
+        
+        
+        
+        
+        .xushi-video-links {
+            margin-top: 14px; padding-top: 14px;
+            border-top: 1px dashed #e0e0e0;
+        }
+        .xushi-video-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 18px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: #fff; text-decoration: none;
+            border-radius: 20px; font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        .xushi-video-link::before { content: '🎬'; }
+        .xushi-video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(238,90,36,0.4);
+        }
+
+        .xushi-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* ========== 赛博永生（二创）区域样式 ========== */
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        /* ========== 平滑滚动样式 ========== */
+        html {
+            scroll-behavior: smooth; /* 平滑滚动效果 */
+        }
+
+        /* ========== 板块"查看更多"按钮hover效果 ========== */
+        .section-more-btn {
+            display: inline-block;
+            padding: 10px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        .section-more-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.45);
+            opacity: 0.9;
+        }
+
+        /* ========== 页脚样式 ========== */
+        .footer {
+            background: #1a1a2e; /* 深色背景 */
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+        
+        .footer p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        /* ========== 响应式设计 ========== */
+        /* 平板设备适配 */
+        @media (max-width: 1024px) {
+            .container {
+                width: 95%; /* 容器宽度 */
+            }
+            
+            .nav-logo {
+                font-size: 3rem; /* Logo字体大小 */
+            }
+            
+            .nav-item {
+                font-size: 1.5rem; /* 导航字体大小 */
+            }
+            
+            .person-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* 调整网格 */
+            }
+        }
+
+        /* 手机设备适配 */
+        @media (max-width: 768px) {
+            .nav-logo {
+                font-size: 2rem; /* Logo字体大小 */
+                margin-right: 20px; /* 右边距 */
+            }
+            
+            .nav-links {
+                gap: 15px; /* 导航间距 */
+            }
+            
+            .nav-item {
+                font-size: 1rem; /* 导航字体大小 */
+            }
+            
+            .banner-text {
+                font-size: 60px; /* Banner文字大小 */
+            }
+            
+            .person-grid {
+                grid-template-columns: 1fr; /* 单列布局 */
+            }
+            
+            .container {
+                width: 100%; /* 容器宽度 */
+                padding: 0 15px; /* 内边距 */
+            }
+
+                        
+
+            
+
+            
+
+            
+
+            
+
+            
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <!-- ========== 导航栏区域 ========== -->
+            <nav class="cyber-nav">
+        <div class="nav-logo">赛博人物志</div>
+        <div class="nav-links">
+            <a href="renwuzhi_final.html" class="nav-item active">首页</a>
+            <a href="news.html" class="nav-item ">最近资讯</a>
+            <a href="archive.html" class="nav-item ">赛博档案库<span class="badge">热</span></a>
+            <a href="xushi.html" class="nav-item ">虚实事纪</a>
+            <a href="saibo.html" class="nav-item ">赛博永生（二创）<span class="badge">新</span></a>
+            <a href="about.html" class="nav-item ">年度最佳人物（关于我们）</a>
+        </div>
+    </nav>
+
+        <!-- ========== Banner横幅区域 ========== -->
+        <div id="banner" class="banner-box">   
+            <!-- 引用1280.avif图片作为Banner背景 -->
+            <img src="pic/p1.avif" alt="Banner Image" style="width: 100%; height: auto;">
+            <!-- Banner上的文字内容 -->
+            <div class="banner-text">人类群星闪耀时刻</div>
+        </div>
+
+        <br>
+
+        <!-- ========== 核心栏目区域 ========== -->
+        <div class="container">
+            <!-- 栏目标题 -->
+            <h2 class="section-title">核心栏目</h2>
+            <!-- 栏目网格布局 -->
+            <div class="grid">
+                <!-- 栏目链接1 - 点击跳转到最近资讯 -->
+                <div onclick="window.location.href='news.html'" class="grid-item">最近资讯</div>
+                
+                <!-- 栏目链接2 - 点击跳转到赛博档案库 -->
+                <div onclick="window.location.href='archive.html'" class="grid-item">赛博档案库</div>
+                
+                <!-- 栏目链接3 - 点击跳转到虚实事纪 -->
+                <div onclick="window.location.href='xushi.html'" class="grid-item">虚实事纪</div>
+
+                <!-- 栏目链接4 - 点击跳转到赛博永生（二创） -->
+                 <div onclick="window.location.href='saibo.html'" class="grid-item">赛博永生（二创）</div>
+
+            </div>
+        </div>
+
+        <!-- ========== 最近资讯板块 ========== -->
+        <div class="container">
+            <h2 class="section-title">最近资讯</h2>
+            <div class="news-list">
+                <div class="news-item">
+                    <h3 class="news-title">"我最讨厌事后道歉"</h3>
+                    <p class="news-description">上海第二工业大学一名被同学称为"杀哥"的学生，因课堂上的一段即兴发言视频在抖音、B站迅速传播。其独特的方言口音、炸裂的节奏感和魔性表情被大量二创，衍生出"杀哥语录""杀哥RAP"等系列鬼畜作品，成为2026年校园鬼畜新晋顶流。</p>
+                    <p class="news-meta">发布时间：2026-05-26 | 来源：B站/抖音</p>
+                </div>
+                <div class="news-item">
+                    <h3 class="news-title">曾经的王king</h3>
+                    <p class="news-description">B站鬼畜区近期涌现大量"曾经的王"主题二创作品，将经典RAP与鬼畜手法深度融合。UP主通过变速、循环、卡点等手法重新演绎"我曾是王，如今落魄"的经典段落，魔性旋律搭配夸张剪辑引发全网模仿，成为2026年最具代表性的鬼畜新梗之一。</p>
+                    <p class="news-meta">发布时间：2026-05-25 | 来源：B站/抖音</p>
+                </div>
+                <div class="news-item">
+                    <h3 class="news-title">"雷德王还有三小时到达战场"</h3>
+                    <p class="news-description">B站鬼畜区近期涌现"止战之殇"系列作品，将奥特曼经典怪兽雷德王与汉堡元素进行抽象拼接。UP主通过鬼畜手法将雷德王的咆哮与吃汉堡的魔性画面无缝衔接，搭配洗脑BGM创造出令人上头的荒诞喜剧效果，被网友誉为"2026年抽象二创天花板"，播放量持续飙升。</p>
+                    <p class="news-meta">发布时间：2026-05-24 | 来源：B站/抖音</p>
+                </div>
+                <div class="news-more">
+                    <a href="news.html" class="section-more-btn">查看更多 →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== 赛博档案库板块 ========== -->
+        <div class="container">
+            <h2 class="section-title">赛博档案库 <span class="badge" style="position:static;display:inline-block;vertical-align:middle;margin-left:8px;font-size:14px;padding:3px 8px;">热</span></h2>
+            <div class="person-grid">
+                <!-- 人物卡片 1：蔡徐坤（宗主） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/蔡徐坤.png" alt="蔡徐坤">
+                        <div class="person-header-text">
+                            <h3 class="person-name">蔡徐坤（宗主）</h3>
+                            <span class="person-tags">只因你太美、篮球舞、全能素材</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">偶像选秀出道艺人，"只因你太美"空耳爆火，舞台篮球舞蹈片段成为全网最万能鬼畜素材，适配换脸、卡点、填词、整活所有风格，常年霸榜鬼畜区。</p>
+                    </div>
+                </div>
+                <!-- 人物卡片 2：马保国 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/马保国.png" alt="马保国">
+                        <div class="person-header-text">
+                            <h3 class="person-name">马保国</h3>
+                            <span class="person-tags">武德宗师、闪电五连鞭、耗子尾汁</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">比武被快速KO后复盘视频爆火，"年轻人不讲武德""耗子尾汁""闪电五连鞭"全网刷屏，成为年度现象级鬼畜，语速缓慢有节奏、口音魔性、口头禅密集。</p>
+                    </div>
+                </div>
+                <!-- 人物卡片 3：冬泳怪鸽（黄春生） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/冬泳怪鸽.png" alt="冬泳怪鸽">
+                        <div class="person-header-text">
+                            <h3 class="person-name">冬泳怪鸽（黄春生）</h3>
+                            <span class="person-tags">奥利给、正能量、治愈系鬼畜</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">辽宁朝阳草根大叔，一句"奥利给"传遍全网，正能量打气片段被海量混音填词，是全网唯一正能量治愈系鬼畜顶流。生活朴素、心态坚毅，常年坚持冬泳。</p>
+                    </div>
+                </div>
+                <!-- 人物卡片 4：丁真（珍珠） -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/丁真.png" alt="丁真">
+                        <div class="person-header-text">
+                            <h3 class="person-name">丁真（珍珠）</h3>
+                            <span class="person-tags">赛马王子、素颜爆红、温柔系鬼畜</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">四川理塘藏族少年，素颜采访意外爆红，赛马、微笑片段被大量AI换脸、混音、治愈向鬼畜二创，气质干净质朴、神态纯真自然，是温柔系鬼畜代表。</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center;margin-bottom:40px;">
+                <a href="archive.html" class="section-more-btn">查看更多 →</a>
+            </div>
+        </div>
+
+        <!-- ========== 虚实事纪板块 ========== -->
+        <div class="container">
+            <h2 class="section-title">虚实事纪</h2>
+            <div class="person-grid">
+                <!-- 虚实事纪 1：王境泽 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/王境泽.png" alt="王境泽">
+                        <div class="person-header-text">
+                            <h3 class="person-name">王境泽：真香定律创始人</h3>
+                            <span class="person-tags">真香定律 · 虚实事纪</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">《变形计》节目中"饿死不吃炒饭"转头疯狂干饭名场面爆火，创造全网通用"真香定律"，是反转打脸类鬼畜第一素材，表情变化真实搞笑，场景代入感极强。</p>
+                        <div class="xushi-tag">王境泽</div>
+                        <div class="xushi-tag">真香定律</div>
+                        <div class="xushi-tag">综艺名场面</div>
+                        <div class="xushi-video-links">
+                            <a href="https://b23.tv/BW1jnjQ" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 虚实事纪 2：渣渣辉 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/渣渣辉.png" alt="渣渣辉">
+                        <div class="person-header-text">
+                            <h3 class="person-name">渣渣辉：港普洗脑天花板</h3>
+                            <span class="person-tags">贪玩蓝月 · 虚实事纪</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"大渣好我系渣渣辉，贪玩蓝月"全网爆火，港普台词被疯狂混音填词，港普发音魔性独特、语气憨厚洗脑，是游戏广告鬼畜永远的顶流。</p>
+                        <div class="xushi-tag">渣渣辉</div>
+                        <div class="xushi-tag">游戏广告</div>
+                        <div class="xushi-tag">港普混音</div>
+                        <div class="xushi-video-links">
+                            <a href="https://v.douyin.com/0os4jFdnXdE/" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 虚实事纪 3：雷军 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/雷军.png" alt="雷军">
+                        <div class="person-header-text">
+                            <h3 class="person-name">雷军：鬼畜CEO第一人</h3>
+                            <span class="person-tags">Are you OK · 虚实事纪</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">印度发布会《Are you OK》调音神曲全网破亿播放，成为企业家鬼畜第一人，英文口音魔性洗脑，语调自带节拍，历年发布会素材持续高频二创。</p>
+                        <div class="xushi-tag">雷军</div>
+                        <div class="xushi-tag">企业家鬼畜</div>
+                        <div class="xushi-tag">魔性英文</div>
+                        <div class="xushi-video-links">
+                            <a href="https://v.douyin.com/jjCBZ-H3ZEU/" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 虚实事纪 4：Van样 -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/Van样.png" alt="Van样">
+                        <div class="person-header-text">
+                            <h3 class="person-name">Van样：暗黑哲学鬼畜代表</h3>
+                            <span class="person-tags">DEEP♂DARK · 虚实事纪</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">"DEEP♂DARK♂FANTASY"经典台词出圈，成为暗黑系哲学鬼畜代表，气场冷峻独特、台词低沉磁性、画面高级感强，风格独树一帜，二创质感极高。</p>
+                        <div class="xushi-tag">Van样</div>
+                        <div class="xushi-tag">哲学鬼畜</div>
+                        <div class="xushi-tag">暗黑系</div>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1BF411t7m9?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- 虚实事纪 5：king -->
+                <div class="person-card">
+                    <div class="person-header">
+                        <img class="person-avatar" src="pic/king.png" alt="king">
+                        <div class="person-header-text">
+                            <h3 class="person-name">king：独眼沧桑emo语录天花板</h3>
+                            <span class="person-tags">抽象emo · 虚实事纪</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description">独眼头像全网表情包刷屏，沧桑语录被大量鬼畜混剪，标志性单眼特写、沧桑氛围感，深夜语录丧系高级，是抽象emo鬼畜代表。</p>
+                        <div class="xushi-tag">king</div>
+                        <div class="xushi-tag">抽象鬼畜</div>
+                        <div class="xushi-tag">emo语录</div>
+                        <div class="xushi-video-links">
+                            <a href="https://www.bilibili.com/video/BV1hCRCB5ELx?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" class="xushi-video-link">事纪视频</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center;margin-bottom:40px;">
+                <a href="xushi.html" class="section-more-btn">查看更多 →</a>
+            </div>
+        </div>
+
+<!-- ========== 赛博永生（二创）板块 ========== -->
+        <div class="container">
+            <h2 class="section-title">赛博永生（二创） <span class="badge" style="position:static;display:inline-block;vertical-align:middle;margin-left:8px;font-size:14px;padding:3px 8px;">新</span></h2>
+            <div class="person-grid">
+                <!-- 赛博永生（二创） 1：刘醒&梁非凡 -->
+                <div class="person-card" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                    <div class="person-header" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%); border-bottom: 1px solid rgba(0,212,255,0.15);">
+                        <img class="person-avatar" src="pic/梁非凡.png" alt="刘醒&梁非凡" style="border-color: rgba(0,212,255,0.3); box-shadow: 0 0 12px rgba(0,212,255,0.15);">
+                        <div class="person-header-text">
+                            <h3 class="person-name">刘醒&梁非凡</h3>
+                            <span class="person-tags" style="color: #00d4ff; background: rgba(0,212,255,0.1);">吔屎名场面 · 港剧对线鼻祖</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description" style="color: rgba(255,255,255,0.7);">出自港剧《巾帼枭雄之义海豪情》，"吔屎啦梁非凡"传世名场面爆红，成为全网吵架整活标配素材，两位演员对手戏情绪拉满、台词暴躁直白、节奏魔性、记忆点极强。</p>
+                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🎬 <a href="https://b23.tv/FmdShIr" target="_blank" style="color:#00d4ff;text-decoration:none;">事纪视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🔗 <a href="https://b23.tv/ni2F42j" target="_blank" style="color:#00d4ff;text-decoration:none;">赛博永生（二创）视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.5);">⭐ <span>赛博永生（二创）指数：★★★★★</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 赛博永生（二创） 2：金馆长 -->
+                <div class="person-card" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                    <div class="person-header" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%); border-bottom: 1px solid rgba(0,212,255,0.15);">
+                        <img class="person-avatar" src="pic/金馆长.png" alt="金馆长" style="border-color: rgba(0,212,255,0.3); box-shadow: 0 0 12px rgba(0,212,255,0.15);">
+                        <div class="person-header-text">
+                            <h3 class="person-name">金馆长（崔成国）</h3>
+                            <span class="person-tags" style="color: #00d4ff; background: rgba(0,212,255,0.1);">表情帝鼻祖 · 魔性笑声</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description" style="color: rgba(255,255,255,0.7);">韩国经典喜剧电影演员，魔性大笑片段全网刷屏，成为互联网初代表情包霸主，标志性癫狂大笑、夸张面部表情，适配搞笑、破防、嘲讽各类鬼畜场景。</p>
+                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🎬 <a href="https://www.bilibili.com/video/BV1xx411c7mC?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" style="color:#00d4ff;text-decoration:none;">事纪视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🔗 <a href="https://www.bilibili.com/video/BV14x411c7ct?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" style="color:#00d4ff;text-decoration:none;">赛博永生（二创）视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.5);">⭐ <span>赛博永生（二创）指数：★★★★★</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 赛博永生（二创） 3：刘华强 -->
+                <div class="person-card" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                    <div class="person-header" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%); border-bottom: 1px solid rgba(0,212,255,0.15);">
+                        <img class="person-avatar" src="pic/刘华强.png" alt="刘华强" style="border-color: rgba(0,212,255,0.3); box-shadow: 0 0 12px rgba(0,212,255,0.15);">
+                        <div class="person-header-text">
+                            <h3 class="person-name">刘华强</h3>
+                            <span class="person-tags" style="color: #00d4ff; background: rgba(0,212,255,0.1);">瓜摊战神 · 2026鬼畜顶流</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description" style="color: rgba(255,255,255,0.7);">"这瓜保熟吗"老梗新火，2026年全网AI二创大爆发，电视剧《征服》经典黑道角色，台词简短霸气、气场凶狠，画面极度适配AI换脸与卡点剪辑。</p>
+                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🎬 <a href="https://www.bilibili.com/video/BV15L411p7M8/?share_source=copy_web" target="_blank" style="color:#00d4ff;text-decoration:none;">事纪视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🔗 <a href="https://www.bilibili.com/video/BV1SU4y1K7tS/?share_source=copy_web" target="_blank" style="color:#00d4ff;text-decoration:none;">赛博永生（二创）视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.5);">⭐ <span>赛博永生（二创）指数：★★★★★</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 赛博永生（二创） 4：Coke(蒋帅) -->
+                <div class="person-card" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                    <div class="person-header" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%); border-bottom: 1px solid rgba(0,212,255,0.15);">
+                        <img class="person-avatar" src="pic/Coke.png" alt="Coke(蒋帅)" style="border-color: rgba(0,212,255,0.3); box-shadow: 0 0 12px rgba(0,212,255,0.15);">
+                        <div class="person-header-text">
+                            <h3 class="person-name">Coke(蒋帅)</h3>
+                            <span class="person-tags" style="color: #00d4ff; background: rgba(0,212,255,0.1);">白面具男神 · 尼斯湖水怪</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description" style="color: rgba(255,255,255,0.7);">火影手游头部主播，尼斯湖水怪表情包全网刷屏，纯白面具造型独特、声线低沉魔性、语录洗脑，是2025新晋爆火鬼畜素材。</p>
+                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🎬 <a href="https://www.bilibili.com/video/BV1DFNTzPEAk/?share_source=copy_web" target="_blank" style="color:#00d4ff;text-decoration:none;">事纪视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🔗 <a href="https://www.bilibili.com/video/BV1hp7TzaExE/?share_source=copy_web" target="_blank" style="color:#00d4ff;text-decoration:none;">赛博永生（二创）视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.5);">⭐ <span>赛博永生（二创）指数：★★★★★</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 赛博永生（二创） 5：波澜哥 -->
+                <div class="person-card" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                    <div class="person-header" style="background: linear-gradient(135deg, #0d1b2a 0%, #1b2838 100%); border-bottom: 1px solid rgba(0,212,255,0.15);">
+                        <img class="person-avatar" src="pic/波澜哥.png" alt="波澜哥" style="border-color: rgba(0,212,255,0.3); box-shadow: 0 0 12px rgba(0,212,255,0.15);">
+                        <div class="person-header-text">
+                            <h3 class="person-name">波澜哥（唐林康）</h3>
+                            <span class="person-tags" style="color: #00d4ff; background: rgba(0,212,255,0.1);">音痴选秀鼻祖 · 反差喜剧</span>
+                        </div>
+                    </div>
+                    <div class="person-body">
+                        <p class="person-description" style="color: rgba(255,255,255,0.7);">现场演唱"你掀起波澜抛弃了我"全程跑调破音，魔性唱腔爆红全网，唱功严重翻车但情绪极度投入，反差喜剧效果拉满，无数调音修复、魔改二创。</p>
+                        <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08);">
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🎬 <a href="https://www.bilibili.com/video/BV1Rx411v7zj?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" style="color:#00d4ff;text-decoration:none;">事纪视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #00d4ff;">🔗 <a href="https://www.bilibili.com/video/BV1GW411g7mc?vd_source=f284970e516c8f2098edc63522e3fdec" target="_blank" style="color:#00d4ff;text-decoration:none;">赛博永生（二创）视频 →</a></div>
+                            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.5);">⭐ <span>赛博永生（二创）指数：★★★★★</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center;margin-bottom:40px;">
+                <a href="saibo.html" class="section-more-btn">查看更多 →</a>
+            </div>
+        </div>
+
+<!-- ========== 关于我们板块 ========== -->
+        <div class="container">
+            <h2 class="section-title">关于我们</h2>
+            <div class="person-grid">
+                <div class="person-card">
+                    <div class="person-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align:center;">
+                        <img src="author/病已.jpg" alt="病已" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.4);margin:0 auto 10px;display:block;">
+                        <div class="person-header-text">
+                            <h3 class="person-name">病已</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="person-card">
+                    <div class="person-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align:center;">
+                        <img src="author/夏洛蒂.jpg" alt="夏洛蒂" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.4);margin:0 auto 10px;display:block;">
+                        <div class="person-header-text">
+                            <h3 class="person-name">夏洛蒂</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="person-card">
+                    <div class="person-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align:center;">
+                        <img src="author/小陈在努力..jpg" alt="小陈在努力." style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.4);margin:0 auto 10px;display:block;">
+                        <div class="person-header-text">
+                            <h3 class="person-name">小陈在努力.</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="person-card">
+                    <div class="person-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align:center;">
+                        <img src="author/椰椰芒芒.jpg" alt="椰椰芒芒" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.4);margin:0 auto 10px;display:block;">
+                        <div class="person-header-text">
+                            <h3 class="person-name">椰椰芒芒</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="person-card">
+                    <div class="person-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); text-align:center;">
+                        <img src="author/枕雨眠..jpg" alt="枕雨眠." style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.4);margin:0 auto 10px;display:block;">
+                        <div class="person-header-text">
+                            <h3 class="person-name">枕雨眠.</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- ========== 页脚区域 ========== -->
+        <div class="footer">
+            <p>&copy; 2026 赛博人物志平台 版权所有</p>
+            <p>记录人类群星闪耀时刻</p>
+            <p>赛博档案库 - 共收录47位经典人物</p>
+        </div>
+    </div>
+
+    <!-- ========== JavaScript脚本区域 ========== -->
+    <script>
+        // 页面内跳转函数
+        function scrollToSection(sectionId) {
+            // 获取目标元素
+            const element = document.getElementById(sectionId);
+            if (element) {
+                // 平滑滚动到目标位置
+                element.scrollIntoView({
+                    behavior: 'smooth', // 平滑滚动
+                    block: 'start'      // 对齐到顶部
+                });
+            }
+        }
+
+        // 为导航链接添加点击事件
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有导航链接
+            const navLinks = document.querySelectorAll('.nav-item[href^="#"]');
+            
+            // 为每个链接添加点击事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault(); // 阻止默认跳转行为
+                    
+                    // 获取目标ID
+                    const targetId = this.getAttribute('href').substring(1);
+                    
+                    // 调用跳转函数
+                    scrollToSection(targetId);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
